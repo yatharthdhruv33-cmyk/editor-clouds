@@ -1,150 +1,9 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EDITOR CLOUDS</title>
-
-<style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #080d18;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  background: #111c30;
-  padding: 24px;
-  text-align: center;
-  font-size: 27px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-main {
-  width: 90%;
-  max-width: 520px;
-  margin: 55px auto;
-  padding: 30px;
-  background: #121e33;
-  border: 1px solid #263b5c;
-  border-radius: 18px;
-  box-shadow: 0 10px 40px #0008;
-}
-
-h1 {
-  text-align: center;
-  font-size: 28px;
-}
-
-.subtitle {
-  text-align: center;
-  color: #9caec9;
-  margin-bottom: 30px;
-}
-
-label {
-  display: block;
-  margin-top: 20px;
-  font-weight: bold;
-}
-
-input, select {
-  width: 100%;
-  padding: 14px;
-  margin-top: 9px;
-  background: #091426;
-  color: white;
-  border: 1px solid #344765;
-  border-radius: 9px;
-  font-size: 15px;
-}
-
-button {
-  width: 100%;
-  margin-top: 28px;
-  padding: 16px;
-  border: none;
-  border-radius: 9px;
-  background: #2563eb;
-  color: white;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #1d4ed8;
-}
-
-#message {
-  text-align: center;
-  color: #a7f3d0;
-  margin-top: 20px;
-}
-
-footer {
-  text-align: center;
-  color: #718096;
-  padding: 25px;
-}
-</style>
-</head>
-
-<body>
-
-<header>☁ EDITOR CLOUDS</header>
-
-<main>
-<h1>Create Your Minecraft Server</h1>
-
-<p class="subtitle">
-Your Minecraft world starts here!
-</p>
-
-<form id="serverForm">
-
-<label>Server Name</label>
-<input id="serverName"
-placeholder="My Survival Server"
-required maxlength="30">
-
-<label>Minecraft Username</label>
-<input id="username"
-placeholder="Your username"
-required maxlength="16">
-
-<label>Minecraft Version</label>
-<select id="version">
-<option>1.21.11</option>
-<option>1.21.4</option>
-<option>1.21.1</option>
-<option>1.20.4</option>
-</select>
-
-<label>Server Software</label>
-<select id="software">
-<option>Vanilla</option>
-<option>Paper</option>
-<option>Fabric</option>
-</select>
-
-<button type="submit">CREATE SERVER</button>
-
-</form>
-
-<p id="message"></p>
-</main>
 
 <footer>
-© 2026 EDITOR
+  © 2026 EDITOR CLOUDS. All rights reserved.
+</footer>
+
 <script>
 const form = document.getElementById("serverForm");
 
@@ -175,5 +34,6 @@ form.addEventListener("submit", async (event) => {
   }
 });
 </script>
+
 </body>
 </html>
