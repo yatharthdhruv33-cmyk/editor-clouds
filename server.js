@@ -1,8 +1,18 @@
+
 const express = require("express");
+const path = require("path");
+
 const app = express();
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
-app.use(express.static("."));
+
+app.use(express.static(__dirname));
+
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
+
 app.post("/api/create-server", (req, res) => {
   const { name, username, version, software } = req.body;
 
@@ -18,6 +28,7 @@ app.post("/api/create-server", (req, res) => {
     message: "Server request received! Real hosting is not connected yet."
   });
 });
+
 app.get("/api/status", (req, res) => {
   res.json({
     name: "EDITOR CLOUDS",
@@ -25,6 +36,6 @@ app.get("/api/status", (req, res) => {
   });
 });
 
-app.listen(3000, () => {
-  console.log("EDITOR CLOUDS running at http://localhost:3000");
+app.listen(PORT, () => {
+  console.log("EDITOR CLOUDS running on port " + PORT);
 });
