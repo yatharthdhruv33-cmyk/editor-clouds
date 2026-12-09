@@ -29,8 +29,20 @@ section{padding:75px 8%}
 .heading h2{font-size:35px;margin-bottom:12px}
 .heading p{color:#98a6c1}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{background:#11192c;border:1px solid #263552;
-padding:30px;border-radius:16px}
+.card{
+background:#11192c;
+border:1px solid #263552;
+padding:30px;
+border-radius:16px;
+transition:all 0.35s ease;
+cursor:pointer;
+}
+
+.card:hover{
+transform:translateY(-14px) scale(1.03);
+border-color:#78aaff;
+box-shadow:0 15px 40px rgba(57,120,237,0.3);
+}px}
 .card h3{font-size:23px;margin-bottom:12px}
 .price{font-size:34px;font-weight:bold;margin:20px 0}
 .price small{font-size:14px;color:#9aa9c5}
