@@ -4,276 +4,471 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EDITOR CLOUDS</title>
+<title>Editor Clouds | Hosting Panel</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   background: #080d18;
-  color: white;
+  color: #fff;
   font-family: Arial, sans-serif;
 }
 
-header {
-  padding: 22px;
-  background: #111c30;
-  text-align: center;
-  font-size: 25px;
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  background: #101a2c;
+  border-right: 1px solid #26344c;
+  padding: 25px 16px;
+  flex-shrink: 0;
+}
+
+.brand {
+  font-size: 22px;
   font-weight: bold;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
+  margin-bottom: 40px;
 }
 
-main {
-  width: 92%;
-  max-width: 850px;
-  margin: 45px auto;
+.brand span {
+  color: #3b82f6;
 }
 
-.panel {
-  background: #121e33;
-  border: 1px solid #263b5c;
-  border-radius: 16px;
-  padding: 28px;
-  margin-bottom: 22px;
+.nav-title {
+  color: #718096;
+  font-size: 11px;
+  margin: 25px 10px 12px;
+  letter-spacing: 1px;
 }
 
-h1, h2 { margin-top: 0; }
-
-.subtitle {
-  color: #9caec9;
-  text-align: center;
-}
-
-label {
+.nav button {
   display: block;
-  margin-top: 20px;
-  font-weight: bold;
-}
-
-input, select {
   width: 100%;
-  padding: 14px;
-  margin-top: 9px;
-  background: #091426;
-  color: white;
-  border: 1px solid #344765;
-  border-radius: 9px;
-  font-size: 15px;
-}
-
-button {
-  padding: 13px 18px;
-  border: 0;
+  text-align: left;
+  padding: 13px;
+  margin: 6px 0;
   border-radius: 8px;
-  background: #2563eb;
+  background: transparent;
+  color: #aebbd0;
+}
+
+.nav button.active,
+.nav button:hover {
+  background: #1e3a68;
   color: white;
-  font-weight: bold;
-  cursor: pointer;
 }
 
-button:hover { background: #1d4ed8; }
-
-button:disabled {
-  background: #344765;
-  cursor: not-allowed;
-  opacity: 0.7;
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
 }
 
-.create-button {
-  width: 100%;
-  margin-top: 25px;
-  padding: 16px;
-  font-size: 16px;
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
 }
 
-#message {
-  color: #a7f3d0;
-  text-align: center;
-  margin-top: 18px;
+.topbar h1 {
+  margin: 0;
+  font-size: 26px;
 }
 
-.status {
-  display: inline-block;
-  padding: 8px 12px;
-  border-radius: 20px;
-  background: #493b18;
-  color: #facc15;
-  font-size: 13px;
+.user {
+  background: #17243a;
+  border: 1px solid #293d5b;
+  padding: 11px 16px;
+  border-radius: 9px;
+  color: #bfdbfe;
+}
+
+.card {
+  background: #111d30;
+  border: 1px solid #263b5c;
+  border-radius: 13px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+.muted {
+  color: #91a2bd;
+  font-size: 14px;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 15px;
+  gap: 16px;
 }
 
 .stat {
-  background: #091426;
+  background: #0b1526;
   border: 1px solid #263b5c;
   padding: 20px;
   border-radius: 12px;
 }
 
 .stat p {
-  color: #9caec9;
-  margin-bottom: 8px;
+  color: #91a2bd;
+  margin-top: 0;
 }
 
-.stat h2 { margin-bottom: 0; }
-
-.console {
-  background: #050a12;
-  color: #a7f3d0;
-  padding: 18px;
-  border-radius: 10px;
-  min-height: 100px;
-  font-family: monospace;
-  line-height: 1.8;
-  overflow-wrap: anywhere;
+.stat h2 {
+  margin-bottom: 0;
 }
 
-.small {
-  color: #9caec9;
-  font-size: 13px;
+.status {
+  display: inline-block;
+  background: #493b18;
+  color: #facc15;
+  border-radius: 20px;
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 17px;
+  background: #2563eb;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+button:disabled {
+  background: #344765;
+  cursor: not-allowed;
 }
 
 .actions {
   display: flex;
-  gap: 10px;
   flex-wrap: wrap;
+  gap: 10px;
+}
+
+.console {
+  background: #050a12;
+  border: 1px solid #24344c;
+  border-radius: 10px;
+  padding: 18px;
+  color: #a7f3d0;
+  font-family: monospace;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  background: #091426;
+  color: white;
+  border: 1px solid #344765;
+  border-radius: 8px;
+}
+
+label {
+  display: block;
+  margin-top: 18px;
+  font-weight: bold;
+}
+
+.create-button {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+#notice {
+  color: #a7f3d0;
+  margin-top: 15px;
 }
 
 footer {
-  text-align: center;
   color: #718096;
+  text-align: center;
   padding: 25px;
 }
 
-[hidden] { display: none !important; }
+[hidden] {
+  display: none !important;
+}
+
+@media(max-width: 650px) {
+  .layout {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .brand {
+    margin-bottom: 15px;
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .nav-title {
+    display: none;
+  }
+
+  .nav button {
+    width: auto;
+    margin: 0;
+  }
+
+  .content {
+    padding: 18px;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<header>☁ EDITOR CLOUDS</header>
+<div class="layout">
 
-<main>
+<aside class="sidebar">
+  <div class="brand">☁ EDITOR <span>CLOUDS</span></div>
 
-<section id="createPage" class="panel">
-  <h1 style="text-align:center">Create Your Minecraft Server</h1>
-  <p class="subtitle">Your Minecraft world starts here!</p>
+  <div class="nav-title">MAIN MENU</div>
 
-  <form id="serverForm">
+  <div class="nav">
+    <button class="active" data-page="overview">▦ Overview</button>
+    <button data-page="servers">▣ My Servers</button>
+    <button data-page="console">⌨ Console</button>
+    <button data-page="files">▤ File Manager</button>
+    <button data-page="billing">◇ Billing</button>
+  </div>
 
-    <label>Server Name</label>
-    <input id="serverName"
-      placeholder="My Survival Server"
-      maxlength="30" required>
+  <div class="nav-title">ACCOUNT</div>
+  <div class="nav">
+    <button data-page="settings">⚙ Settings</button>
+  </div>
+</aside>
 
-    <label>Minecraft Username</label>
-    <input id="username"
-      placeholder="Your username"
-      maxlength="16" required>
+<div class="content">
 
-    <label>Minecraft Version</label>
-    <select id="version">
-      <option>1.21.11</option>
-      <option>1.21.4</option>
-      <option>1.21.1</option>
-      <option>1.20.4</option>
-    </select>
+<div class="topbar">
+  <h1>Hosting Dashboard</h1>
+  <div class="user">☻ EFX-Yathu</div>
+</div>
 
-    <label>Server Software</label>
-    <select id="software">
-      <option>Vanilla</option>
-      <option>Paper</option>
-      <option>Fabric</option>
-    </select>
+<section id="overview" class="page active">
 
-    <button class="create-button" id="createButton" type="submit">
-      CREATE SERVER
-    </button>
-
-  </form>
-
-  <p id="message"></p>
-</section>
-
-<section id="dashboard" hidden>
-
-  <div class="panel">
-    <h1>Server Dashboard</h1>
-    <p class="small">Welcome to your Editor Clouds panel.</p>
-    <h2 id="dashName">My Server</h2>
-    <span class="status">REQUEST RECEIVED</span>
-    <p id="dashDetails" class="small"></p>
+  <div class="card">
+    <h2>Welcome to Editor Clouds!</h2>
+    <p class="muted">Manage your Minecraft hosting requests from one place.</p>
   </div>
 
   <div class="grid">
     <div class="stat">
-      <p>Server Status</p>
-      <h2>Not Running</h2>
+      <p>Total Servers</p>
+      <h2 id="serverCount">0</h2>
     </div>
 
     <div class="stat">
-      <p>CPU Usage</p>
-      <h2>Unavailable</h2>
+      <p>Running Servers</p>
+      <h2>0</h2>
     </div>
 
     <div class="stat">
-      <p>RAM Usage</p>
-      <h2>Unavailable</h2>
+      <p>Account Status</p>
+      <h2 style="color:#facc15">Demo</h2>
     </div>
   </div>
 
-  <div class="panel">
-    <h2>Server Controls</h2>
+  <div class="card" style="margin-top:20px">
+    <h2>Quick Actions</h2>
     <div class="actions">
-      <button disabled>START</button>
-      <button disabled>STOP</button>
-      <button disabled>RESTART</button>
-    </div>
-    <p class="small">
-      Controls are disabled because real Minecraft hosting
-      is not connected yet.
-    </p>
-  </div>
-
-  <div class="panel">
-    <h2>Console</h2>
-    <div class="console">
-      &gt; Editor Clouds dashboard loaded.<br>
-      &gt; Server request received.<br>
-      &gt; Real server console is not connected yet.
+      <button onclick="showPage('servers')">My Servers</button>
+      <button onclick="showPage('billing')">View Plans</button>
     </div>
   </div>
 
-  <div class="panel">
-    <h2>Files & Backups</h2>
-    <p class="small">
-      File manager and backups will be available after
-      real hosting is connected.
-    </p>
+  <div class="card">
+    <h2>Latest Server</h2>
+    <h3 id="latestName">No server requests yet</h3>
+    <span class="status" id="latestStatus">WAITING</span>
+    <p class="muted" id="latestDetails">Create your first server request.</p>
   </div>
 
 </section>
 
-</main>
+<section id="servers" class="page">
 
-<footer>
-  © 2026 EDITOR CLOUDS. All rights reserved.
-</footer>
+  <div class="card">
+    <h2>My Servers</h2>
+    <p class="muted">Create a Minecraft server request.</p>
+
+    <form id="serverForm">
+
+      <label>Server Name</label>
+      <input id="serverName" maxlength="30"
+        placeholder="My Survival Server" required>
+
+      <label>Minecraft Username</label>
+      <input id="username" maxlength="16"
+        placeholder="Your username" required>
+
+      <label>Minecraft Version</label>
+      <select id="version">
+        <option>1.21.11</option>
+        <option>1.21.4</option>
+        <option>1.21.1</option>
+        <option>1.20.4</option>
+      </select>
+
+      <label>Server Software</label>
+      <select id="software">
+        <option>Vanilla</option>
+        <option>Paper</option>
+        <option>Fabric</option>
+      </select>
+
+      <button class="create-button" id="createButton">
+        CREATE SERVER REQUEST
+      </button>
+
+      <p id="notice"></p>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Server Information</h2>
+    <p class="muted" id="serverInfo">No request submitted yet.</p>
+    <span class="status" id="serverStatus">NOT CREATED</span>
+  </div>
+
+</section>
+
+<section id="console" class="page">
+  <div class="card">
+    <h2>Server Console</h2>
+    <p class="muted">Live console will be available when real hosting is connected.</p>
+    <div class="console">
+      &gt; Editor Clouds panel loaded.<br>
+      &gt; Waiting for real hosting connection...
+    </div>
+  </div>
+</section>
+
+<section id="files" class="page">
+  <div class="card">
+    <h2>File Manager</h2>
+    <p class="muted">Your Minecraft server files will appear here after real hosting is connected.</p>
+    <button disabled>UPLOAD FILE</button>
+    <button disabled>NEW FOLDER</button>
+  </div>
+</section>
+
+<section id="billing" class="page">
+  <div class="card">
+    <h2>Hosting Plans</h2>
+    <p class="muted">Example plans — payments are not enabled.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Starter</h2>
+      <h1>₹49/mo</h1>
+      <p class="muted">2 GB RAM</p>
+      <p class="muted">Basic hosting plan</p>
+      <button disabled>COMING SOON</button>
+    </div>
+
+    <div class="card">
+      <h2>Pro</h2>
+      <h1>₹99/mo</h1>
+      <p class="muted">4 GB RAM</p>
+      <p class="muted">Advanced hosting plan</p>
+      <button disabled>COMING SOON</button>
+    </div>
+
+    <div class="card">
+      <h2>Premium</h2>
+      <h1>₹199/mo</h1>
+      <p class="muted">8 GB RAM</p>
+      <p class="muted">Premium hosting plan</p>
+      <button disabled>COMING SOON</button>
+    </div>
+  </div>
+</section>
+
+<section id="settings" class="page">
+  <div class="card">
+    <h2>Account Settings</h2>
+    <p class="muted">Account login and profile management are coming soon.</p>
+    <p>Username: EFX-Yathu</p>
+    <p>Platform: Editor Clouds</p>
+  </div>
+</section>
+
+<footer>© 2026 EDITOR CLOUDS. All rights reserved.</footer>
+
+</div>
+</div>
 
 <script>
-const form = document.getElementById("serverForm");
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.remove("active");
+  });
 
-form.addEventListener("submit", async (event) => {
+  document.getElementById(page).classList.add("active");
+
+  document.querySelectorAll(".nav button").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === page);
+  });
+}
+
+document.querySelectorAll(".nav button").forEach(button => {
+  button.addEventListener("click", () => {
+    showPage(button.dataset.page);
+  });
+});
+
+let count = 0;
+
+document.getElementById("serverForm").addEventListener("submit", async event => {
   event.preventDefault();
 
   const button = document.getElementById("createButton");
-  const message = document.getElementById("message");
+  const notice = document.getElementById("notice");
 
   const data = {
     name: document.getElementById("serverName").value.trim(),
@@ -283,30 +478,39 @@ form.addEventListener("submit", async (event) => {
   };
 
   button.disabled = true;
-  message.textContent = "Sending request...";
+  notice.textContent = "Sending request...";
 
   try {
     const response = await fetch("/api/create-server", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {"Content-Type": "application/json"},
       body: JSON.stringify(data)
     });
 
     const result = await response.json();
 
     if (!response.ok) {
-      throw new Error(result.message || "Request failed.");
+      throw new Error(result.message || "Request failed");
     }
 
-    document.getElementById("dashName").textContent = data.name;
-    document.getElementById("dashDetails").textContent =
+    count++;
+    document.getElementById("serverCount").textContent = count;
+    document.getElementById("latestName").textContent = data.name;
+    document.getElementById("latestDetails").textContent =
       data.version + " • " + data.software + " • " + data.username;
 
-    document.getElementById("createPage").hidden = true;
-    document.getElementById("dashboard").hidden = false;
+    document.getElementById("serverInfo").textContent =
+      data.name + " | " + data.version + " | " + data.software;
 
-  } catch (error) {
-    message.textContent = error.message || "Backend connection failed!";
+    document.getElementById("latestStatus").textContent = "REQUEST RECEIVED";
+    document.getElementById("serverStatus").textContent = "REQUEST RECEIVED";
+
+    notice.textContent = result.message;
+    event.target.reset();
+
+  } catch(error) {
+    notice.textContent = error.message || "Connection failed!";
+  } finally {
     button.disabled = false;
   }
 });
@@ -314,6 +518,5 @@ form.addEventListener("submit", async (event) => {
 
 </body>
 </html>
-
 
 
