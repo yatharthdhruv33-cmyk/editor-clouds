@@ -1,4 +1,266 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDITOR CLOUDS</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #080d18;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  background: #111c30;
+  text-align: center;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+main {
+  width: 92%;
+  max-width: 850px;
+  margin: 45px auto;
+}
+
+.panel {
+  background: #121e33;
+  border: 1px solid #263b5c;
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 22px;
+}
+
+h1, h2 { margin-top: 0; }
+
+.subtitle {
+  color: #9caec9;
+  text-align: center;
+}
+
+label {
+  display: block;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  margin-top: 9px;
+  background: #091426;
+  color: white;
+  border: 1px solid #344765;
+  border-radius: 9px;
+  font-size: 15px;
+}
+
+button {
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover { background: #1d4ed8; }
+
+button:disabled {
+  background: #344765;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.create-button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 16px;
+  font-size: 16px;
+}
+
+#message {
+  color: #a7f3d0;
+  text-align: center;
+  margin-top: 18px;
+}
+
+.status {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: #493b18;
+  color: #facc15;
+  font-size: 13px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+}
+
+.stat {
+  background: #091426;
+  border: 1px solid #263b5c;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.stat p {
+  color: #9caec9;
+  margin-bottom: 8px;
+}
+
+.stat h2 { margin-bottom: 0; }
+
+.console {
+  background: #050a12;
+  color: #a7f3d0;
+  padding: 18px;
+  border-radius: 10px;
+  min-height: 100px;
+  font-family: monospace;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.small {
+  color: #9caec9;
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+footer {
+  text-align: center;
+  color: #718096;
+  padding: 25px;
+}
+
+[hidden] { display: none !important; }
+</style>
+</head>
+
+<body>
+
+<header>☁ EDITOR CLOUDS</header>
+
+<main>
+
+<section id="createPage" class="panel">
+  <h1 style="text-align:center">Create Your Minecraft Server</h1>
+  <p class="subtitle">Your Minecraft world starts here!</p>
+
+  <form id="serverForm">
+
+    <label>Server Name</label>
+    <input id="serverName"
+      placeholder="My Survival Server"
+      maxlength="30" required>
+
+    <label>Minecraft Username</label>
+    <input id="username"
+      placeholder="Your username"
+      maxlength="16" required>
+
+    <label>Minecraft Version</label>
+    <select id="version">
+      <option>1.21.11</option>
+      <option>1.21.4</option>
+      <option>1.21.1</option>
+      <option>1.20.4</option>
+    </select>
+
+    <label>Server Software</label>
+    <select id="software">
+      <option>Vanilla</option>
+      <option>Paper</option>
+      <option>Fabric</option>
+    </select>
+
+    <button class="create-button" id="createButton" type="submit">
+      CREATE SERVER
+    </button>
+
+  </form>
+
+  <p id="message"></p>
+</section>
+
+<section id="dashboard" hidden>
+
+  <div class="panel">
+    <h1>Server Dashboard</h1>
+    <p class="small">Welcome to your Editor Clouds panel.</p>
+    <h2 id="dashName">My Server</h2>
+    <span class="status">REQUEST RECEIVED</span>
+    <p id="dashDetails" class="small"></p>
+  </div>
+
+  <div class="grid">
+    <div class="stat">
+      <p>Server Status</p>
+      <h2>Not Running</h2>
+    </div>
+
+    <div class="stat">
+      <p>CPU Usage</p>
+      <h2>Unavailable</h2>
+    </div>
+
+    <div class="stat">
+      <p>RAM Usage</p>
+      <h2>Unavailable</h2>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Server Controls</h2>
+    <div class="actions">
+      <button disabled>START</button>
+      <button disabled>STOP</button>
+      <button disabled>RESTART</button>
+    </div>
+    <p class="small">
+      Controls are disabled because real Minecraft hosting
+      is not connected yet.
+    </p>
+  </div>
+
+  <div class="panel">
+    <h2>Console</h2>
+    <div class="console">
+      &gt; Editor Clouds dashboard loaded.<br>
+      &gt; Server request received.<br>
+      &gt; Real server console is not connected yet.
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Files & Backups</h2>
+    <p class="small">
+      File manager and backups will be available after
+      real hosting is connected.
+    </p>
+  </div>
+
+</section>
+
+</main>
 
 <footer>
   © 2026 EDITOR CLOUDS. All rights reserved.
@@ -10,14 +272,17 @@ const form = document.getElementById("serverForm");
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
+  const button = document.getElementById("createButton");
+  const message = document.getElementById("message");
+
   const data = {
-    name: document.getElementById("serverName").value,
-    username: document.getElementById("username").value,
+    name: document.getElementById("serverName").value.trim(),
+    username: document.getElementById("username").value.trim(),
     version: document.getElementById("version").value,
     software: document.getElementById("software").value
   };
 
-  const message = document.getElementById("message");
+  button.disabled = true;
   message.textContent = "Sending request...";
 
   try {
@@ -28,12 +293,27 @@ form.addEventListener("submit", async (event) => {
     });
 
     const result = await response.json();
-    message.textContent = result.message;
+
+    if (!response.ok) {
+      throw new Error(result.message || "Request failed.");
+    }
+
+    document.getElementById("dashName").textContent = data.name;
+    document.getElementById("dashDetails").textContent =
+      data.version + " • " + data.software + " • " + data.username;
+
+    document.getElementById("createPage").hidden = true;
+    document.getElementById("dashboard").hidden = false;
+
   } catch (error) {
-    message.textContent = "Backend connection failed!";
+    message.textContent = error.message || "Backend connection failed!";
+    button.disabled = false;
   }
 });
 </script>
 
 </body>
 </html>
+
+
+
