@@ -411,15 +411,36 @@ footer {
 
 </section>
 
+
 <section id="console" class="page">
   <div class="card">
     <h2>Server Console</h2>
-    <p class="muted">Live console will be available when real hosting is connected.</p>
-    <div class="console">
-      &gt; Editor Clouds panel loaded.<br>
-      &gt; Waiting for real hosting connection...
+    <p class="muted">Local Minecraft server manager</p>
+
+    <div style="display:flex;gap:12px;margin:20px 0;">
+      <button id="startServerBtn" class="create-button">
+        START SERVER
+      </button>
+
+      <button id="stopServerBtn" class="create-button">
+        STOP SERVER
+      </button>
     </div>
+
+    <p id="managerStatus">Checking manager...</p>
+
+    <div class="console" id="consoleOutput"
+         style="height:300px;overflow-y:auto;white-space:pre-wrap;">
+      Editor Clouds console ready.
+      Waiting for manager connection...
+    </div>
+
+    <button id="refreshConsoleBtn" class="create-button">
+      REFRESH CONSOLE
+    </button>
   </div>
+</section>
+
 </section>
 
 <section id="files" class="page">
