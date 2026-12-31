@@ -14,4 +14,3 @@ export default {
     return env.ASSETS.fetch(new Request(url, request));
   }
 };
-
